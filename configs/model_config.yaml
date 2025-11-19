@@ -1,0 +1,36 @@
+# Configuration pour le LLM de code
+model:
+  # Modèles recommandés (du plus petit au plus grand)
+  # - "Salesforce/codegen-350M-mono" (350M params, ultra-rapide)
+  # - "bigcode/tiny_starcoder_py" (164M params, Python)
+  # - "Salesforce/codegen-2B-mono" (2B params, équilibré)
+  name: "Salesforce/codegen-350M-mono"
+
+  # Optimisations
+  quantization: "int8"  # int8, int4, none
+  use_flash_attention: true
+  device: "auto"  # auto, cuda, cpu
+
+  # Génération
+  max_new_tokens: 64
+  temperature: 0.2
+  top_p: 0.95
+  top_k: 50
+  num_return_sequences: 3
+
+cache:
+  enabled: true
+  backend: "memory"  # memory, redis
+  max_size: 1000
+  ttl: 3600  # secondes
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 1
+  log_level: "info"
+
+inference:
+  batch_size: 4
+  max_queue_size: 100
+  timeout: 5.0
